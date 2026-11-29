@@ -101,23 +101,6 @@ a {
     background-color: var(--bg-surface);
 }
 
-.btn-primary {
-    height: 36px;
-    padding: 0 1.1rem;
-    background: var(--text-primary);
-    color: var(--bg-main);
-    border: 1px solid var(--text-primary);
-    border-radius: 4px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.btn-primary:hover {
-    opacity: 0.9;
-}
-
 .hero-section {
     padding: 0.25rem 0 0.5rem;
 }
@@ -630,82 +613,6 @@ a {
 
 .spaced-block + .spaced-block {
     margin-top: 1.65rem;
-}
-
-.modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.25rem;
-    z-index: 50;
-}
-
-.modal-backdrop.is-open {
-    display: flex;
-}
-
-.modal-panel {
-    width: 100%;
-    max-width: 480px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    padding: 1.5rem;
-}
-
-.modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.25rem;
-}
-
-.modal-header h3 {
-    font-size: 1.1rem;
-    font-weight: 500;
-}
-
-.modal-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-}
-
-.modal-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.modal-form span {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-}
-
-.modal-form input {
-    height: 38px;
-    padding: 0 0.75rem;
-    background: var(--bg-main);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 0.85rem;
-}
-
-.modal-form input:focus {
-    outline: none;
-    border-color: var(--text-secondary);
-}
-
-.modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.65rem;
-    margin-top: 0.5rem;
 }
 
 @media (max-width: 900px) {
