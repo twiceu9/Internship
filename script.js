@@ -1,19 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
     localStorage.removeItem('earl_portfolio_links_v1');
 
-    const portraitImg = document.getElementById('portraitImg');
-    const portraitFallback = document.getElementById('portraitFallback');
+    const attachImageFallback = (imgElement, fallbackElement) => {
+        if (!imgElement || !fallbackElement) {
+            return;
+        }
 
-    if (portraitImg && portraitFallback) {
         const showFallback = () => {
-            portraitImg.classList.add('is-hidden');
-            portraitFallback.classList.add('is-visible');
+            imgElement.classList.add('is-hidden');
+            fallbackElement.classList.add('is-visible');
         };
 
-        portraitImg.addEventListener('error', showFallback);
+        imgElement.addEventListener('error', showFallback);
 
-        if (portraitImg.complete && portraitImg.naturalWidth === 0) {
+        if (imgElement.complete && imgElement.naturalWidth === 0) {
             showFallback();
         }
-    }
+    };
+
+    attachImageFallback(
+        document.getElementById('portraitImg'),
+        document.getElementById('portraitFallback')
+    );
+
+    document.querySelectorAll('.project-preview').forEach((preview) => {
+        attachImageFallback(
+            preview.querySelector('.project-img'),
+            preview.querySelector('.project-fallback')
+        );
+    });
 });
