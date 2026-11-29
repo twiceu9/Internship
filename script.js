@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeModalBtn = document.getElementById('closeModalBtn');
     const resetLinksBtn = document.getElementById('resetLinksBtn');
     const linksForm = document.getElementById('linksForm');
+    const portraitImg = document.getElementById('portraitImg');
+    const portraitFallback = document.getElementById('portraitFallback');
 
     const projectAnchors = document.querySelectorAll('[data-project-id]');
     const contactAnchors = document.querySelectorAll('[data-contact]');
@@ -16,6 +18,17 @@ document.addEventListener('DOMContentLoaded', () => {
     contactAnchors.forEach((anchor) => {
         defaultLinks[anchor.dataset.contact] = anchor.getAttribute('href');
     });
+
+    if (portraitImg && portraitFallback) {
+        const showFallback = () => {
+            portraitImg.classList.add('is-hidden');
+            portraitFallback.classList.add('is-visible');
+        };
+        portraitImg.addEventListener('error', showFallback);
+        if (portraitImg.complete && portraitImg.naturalWidth === 0) {
+            showFallback();
+        }
+    }
 
     function getSavedLinks() {
         try {
